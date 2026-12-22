@@ -4,11 +4,13 @@ This repository holds the Feast Planner application and its product and engineer
 
 ## Setup
 
-Requires Node 24 (`.nvmrc`) and pnpm 11. Local development needs no environment variables.
+Requires Node 24 (`.nvmrc`), pnpm 11, and [portless](https://portless.sh) (`npm install -g portless`). Local development needs no environment variables.
+
+The dev server is served at `https://feast-planner.dev`; a git worktree is served at `https://<folder-name>.feast-planner.dev`. The `.dev` ending comes from the portless proxy, so start it once with `portless proxy start --tld dev` if it is not already running that way.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev            # http://localhost:3000
+pnpm dev            # https://feast-planner.dev
 
 pnpm format:check   # `pnpm format` to fix
 pnpm lint

@@ -15,6 +15,7 @@ Outline and order of work. **Status lives on GitHub**, not here: [issues](https:
 |---|---|---|
 | 0 | #1 Approve Phase 0 design | — |
 | 0 | #2 Scaffold PNPM workspace and Next.js app | #1 |
+| 0 | #27 Friendly dev URLs with portless | #2 |
 | 1 | #3 Database package: PGlite and PostgreSQL | #2 |
 | 1 | #4 Auth domain rules | #2 |
 | 1 | #5 UI baseline: login and dashboard screens | #2 |
