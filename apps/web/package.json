@@ -12,15 +12,20 @@
   "dependencies": {
     "@feast/database": "workspace:*",
     "@feast/domain": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "next": "^16.5.3",
+    "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }
 }
