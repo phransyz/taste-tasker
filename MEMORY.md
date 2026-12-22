@@ -1,0 +1,40 @@
+# MEMORY — Long-standing decisions
+
+Read this before planning or building. It indexes decisions; the linked docs hold the detail.
+Add an entry when the chef settles something. To reverse one, replace it and note the date. Do not record open proposals as decisions.
+
+## Product
+
+- Personal, single-chef app. No roles, sharing, or public sign-up. (PRD §3, §4)
+- The chef decides. Agents research and propose only. (AGENTS.md)
+- Every menu covers protein, starch, and vegetable. Dessert is optional and always asked. (PRD §6)
+- Safety constraints are hard. Unknown is not approved. No one overrides a food-handling review. (FOOD_SAFETY §9)
+- The chef alone may let one dish break a dietary restriction, e.g. dairy in a dairy-free meal. (FOOD_SAFETY §8.1, 2026-12-21)
+- Cook Mode, Scaler, Converter, Use It Up, and Cook Together are in scope, inside the cooking feature. (PRD §9, 2026-12-21)
+- Calendar is optional and read-only. (PRD §12)
+- No automatic ordering, payment, or delivery. (PRD §3)
+- Historical meals are preserved; duplicating creates a new meal. (PRD §13)
+
+## Recipes and grocery
+
+- Original source, adaptations, and AI-created recipes stay distinct and labelled. (PRD §6)
+- Every import waits in a review inbox; nothing enters or changes the library without chef approval. (PRD §6)
+- Imports are approved in batches: default 10, adjustable up to 50. (PRD §6, 2026-12-21)
+- Muse catalog: public repo `phransyz/recipe-book-export`, `main` only, matched on `id`, updated weekly. (docs/integrations/MUSE-EXPORT-SCHEMA.md)
+- Recipe quantities and purchase quantities are separate. Estimated conversions are labelled; unknown ones are never guessed. (PRD §7)
+
+## Technical
+
+- Next.js App Router, TypeScript strict, PNPM, Tailwind, shadcn/ui. (TECH_STACK)
+- Drizzle; PGlite locally and in tests, PostgreSQL in production. (TECH_STACK)
+- Vercel. No in-process durable state; pick a job mechanism before Phase 2. (ARCHITECTURE §5)
+- Local single-user auth: hashed password, hashed opaque session tokens, secure cookies. (TECH_STACK)
+- Zod at every boundary; deterministic logic in tested TypeScript, not prompts. (AGENTS.md)
+- Vitest and Playwright; GitHub Actions. (TECH_STACK)
+- Modular monolith; fewer packages is fine if the logical boundaries hold. (ARCHITECTURE §1, §3)
+
+## Process
+
+- Build in phases per IMPLEMENTATION_PLAN, smallest coherent slice first. (README)
+- Precedence: chef's explicit decisions, PRD, domain docs, architecture/stack, plan. DATA_MODEL rules data structures; Muse docs rule only Muse data. (README)
+- Report doc conflicts; do not silently pick. (README)
