@@ -1,6 +1,23 @@
 # Feast Planner — Project Documentation
 
-This directory is the initial product and engineering specification for Feast Planner.
+This repository holds the Feast Planner application and its product and engineering specification.
+
+## Setup
+
+Requires Node 24 (`.nvmrc`) and pnpm 11. Local development needs no environment variables.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev            # http://localhost:3000
+
+pnpm format:check   # `pnpm format` to fix
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+To set variables, copy `apps/web/.env.example` to `apps/web/.env.local`. The production server (`pnpm --filter ./apps/web start`, after `pnpm build`) requires `DATABASE_URL`; the build does not.
 
 ## Confirmed decisions
 
@@ -23,6 +40,8 @@ This directory is the initial product and engineering specification for Feast Pl
 | `AGENTS.md` | Instructions for AI coding agents and contributors |
 | `MEMORY.md` | Index of long-standing decisions |
 | `TODO.md` | Order of work, linked to GitHub issues |
+| `apps/` | Applications (`apps/web`: the Next.js app) |
+| `packages/` | Shared workspace packages (`domain`, `database`) |
 | `docs/PRD.md` | Product scope, workflows, requirements, acceptance criteria |
 | `docs/ARCHITECTURE.md` | System boundaries, runtime architecture, data flow |
 | `docs/TECH_STACK.md` | Technology choices and implementation conventions |
