@@ -6,3 +6,4 @@ node_modules
 *.tsbuildinfo
 .pglite
 next-env.d.ts
+.worktree/
