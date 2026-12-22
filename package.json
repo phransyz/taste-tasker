@@ -9,7 +9,8 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "typecheck": "tsc && pnpm -r typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:migrate": "node packages/database/migrate.ts"
   },
   "devDependencies": {
     "oxfmt": "^0.83.0",

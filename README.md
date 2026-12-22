@@ -19,6 +19,8 @@ pnpm test
 pnpm build
 ```
 
+Without `DATABASE_URL`, development uses PGlite in `.pglite/` at the repo root. Apply migrations with `pnpm db:migrate` (it also reads `apps/web/.env.local`); stop `pnpm dev` first when using PGlite, which allows one process at a time. After changing `packages/database/schema.ts`, run `pnpm --filter @feast/database db:generate` and commit the result. Set `TEST_DATABASE_URL` (a role allowed to create databases) to run the database tests on PostgreSQL too. On Vercel with Neon, set `DATABASE_URL` to Neon's pooled connection string.
+
 To set variables, copy `apps/web/.env.example` to `apps/web/.env.local`. The production server (`pnpm --filter ./apps/web start`, after `pnpm build`) requires `DATABASE_URL`; the build does not.
 
 ## Confirmed decisions
