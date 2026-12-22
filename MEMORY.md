@@ -36,5 +36,7 @@ Add an entry when the chef settles something. To reverse one, replace it and not
 ## Process
 
 - Build in phases per IMPLEMENTATION_PLAN, smallest coherent slice first. (README)
+- Manage work with GitHub Issues and a GitHub Project; `TODO.md` holds the outline and order, not status. (2026-12-21)
+- Prefer parallel work wherever dependencies allow. (2026-12-21)
 - Precedence: chef's explicit decisions, PRD, domain docs, architecture/stack, plan. DATA_MODEL rules data structures; Muse docs rule only Muse data. (README)
 - Report doc conflicts; do not silently pick. (README)

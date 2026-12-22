@@ -22,6 +22,7 @@ This directory is the initial product and engineering specification for Feast Pl
 |---|---|
 | `AGENTS.md` | Instructions for AI coding agents and contributors |
 | `MEMORY.md` | Index of long-standing decisions |
+| `TODO.md` | Order of work, linked to GitHub issues |
 | `docs/PRD.md` | Product scope, workflows, requirements, acceptance criteria |
 | `docs/ARCHITECTURE.md` | System boundaries, runtime architecture, data flow |
 | `docs/TECH_STACK.md` | Technology choices and implementation conventions |
