@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          # Throwaway credentials for a database that only lives for this job.
+          POSTGRES_PASSWORD: ci-throwaway
+          POSTGRES_DB: feast_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d feast_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Reads the pnpm version from packageManager; must precede setup-node's pnpm cache.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+
+      - run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgres://postgres:ci-throwaway@localhost:5432/feast_test
+
+      # No DATABASE_URL: the build must not need a database.
+      - run: pnpm build
+
+      # Last, so a newly published advisory never hides the results above.
+      - run: pnpm audit --audit-level high
