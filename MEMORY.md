@@ -31,6 +31,7 @@ Add an entry when the chef settles something. To reverse one, replace it and not
 - Local single-user auth: hashed password, hashed opaque session tokens, secure cookies. (TECH_STACK)
 - Zod at every boundary; deterministic logic in tested TypeScript, not prompts. (AGENTS.md)
 - Vitest and Playwright; GitHub Actions. (TECH_STACK)
+- Dev URLs via portless: `feast-planner.dev`, and `<folder>.feast-planner.dev` for every worktree, enforced by `scripts/dev.mjs`. (AGENTS.md, 2026-12-22)
 - Modular monolith; fewer packages is fine if the logical boundaries hold. (ARCHITECTURE §1, §3)
 
 ## Process
