@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appName } from "./dev.mjs";
+import { appName } from "./app-name.mjs";
 
 const main = { gitDir: "/r/.git", commonDir: "/r/.git", root: "/r" };
 const worktree = (root) => ({ gitDir: "/r/.git/worktrees/x", commonDir: "/r/.git", root });

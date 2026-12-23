@@ -45,6 +45,20 @@ Build Feast Planner: a personal, chef-controlled application that coordinates sp
 - Do not add dependencies without a concrete need. Prefer maintained packages with clear licensing and security posture.
 - Use accessible controls, semantic HTML, keyboard support, and responsive layouts.
 
+## Code structure
+
+`pnpm check:rules` enforces both rules in CI.
+
+- One function per file. Private and test helpers count; inline callbacks do not. No exceptions for vendored code, so split shadcn/ui files after adding or updating a component.
+- The only exception: a Next.js route file (`page`, `layout`, `route` and the like) may export several things, such as its component and `metadata`. It still may not hold a private helper.
+- Types, including inline object types, go in a `<name>.types.ts` file next to the code that owns them. A type that a second package needs moves to `packages/domain/types/`.
+
+## Secrets
+
+- Never commit secrets. The repository is public.
+- Install `gitleaks` (`brew install gitleaks`). `pnpm install` points git at `.githooks/`, which scans before every commit and push; CI scans again.
+- Do not skip the hooks (`--no-verify`). Fix a false positive with a narrow entry in `.gitleaks.toml`.
+
 ## Dev servers
 
 - Create every git worktree inside `.worktree/` at the root of the main checkout (`git worktree add .worktree/<name> -b <branch>`), and nowhere else. The folder is not tracked.

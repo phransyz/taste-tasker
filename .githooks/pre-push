@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks the push if any commit holds a secret.
+exec gitleaks git --redact --no-banner
