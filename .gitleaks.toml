@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "database-url-password"
+description = "PostgreSQL URL with a password"
+regex = '''postgres(?:ql)?://[^\s"'`/:@]+:[^\s"'`/@]+@'''
+
+# Placeholders, test values and CI's throwaway database.
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''://(user:password|u:p|u:hunter2|postgres:ci-throwaway)@''']
