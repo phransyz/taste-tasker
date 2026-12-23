@@ -14,7 +14,10 @@ export function checkFile(path, text) {
   const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
   const violations = [];
 
-  const functions = findNodes(source, isNamedFunction);
+  // A function written inside another function is part of it.
+  const functions = findNodes(source, isNamedFunction).filter(
+    (node) => !ts.findAncestor(node.parent, ts.isFunctionLike),
+  );
   const allowed = ROUTE_FILE.test(path) && functions.every(isExported);
   if (functions.length > 1 && !allowed)
     violations.push(`${path}: ${functions.length} functions, one is allowed`);

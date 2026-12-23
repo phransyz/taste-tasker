@@ -8,9 +8,17 @@ describe("checkFile", () => {
     expect(checkFile("a.ts", "export function a() { return [1].map((n) => n); }")).toEqual([]);
   });
 
-  it("rejects a second function, including a nested one", () => {
+  it("rejects a second function outside the first", () => {
     expect(checkFile("a.ts", two)).toHaveLength(1);
-    expect(checkFile("a.ts", "function a() { const b = () => 1; return b; }")).toHaveLength(1);
+  });
+
+  it("allows named functions inside a function or callback", () => {
+    expect(
+      checkFile("a.tsx", "function A() { const onSubmit = () => 1; return onSubmit; }"),
+    ).toEqual([]);
+    expect(checkFile("a.test.ts", "describe(() => { function a() {} function b() {} });")).toEqual(
+      [],
+    );
   });
 
   it("allows several exports in a Next.js route file, but no private helper", () => {

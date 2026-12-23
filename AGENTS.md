@@ -49,7 +49,7 @@ Build Feast Planner: a personal, chef-controlled application that coordinates sp
 
 `pnpm check:rules` enforces both rules in CI.
 
-- One function per file. Private and test helpers count; inline callbacks do not. No exceptions for vendored code, so split shadcn/ui files after adding or updating a component.
+- One function per file. Private and test helpers count; inline callbacks, and named functions inside another function (such as event handlers), do not. No exceptions for vendored code, so split shadcn/ui files after adding or updating a component.
 - The only exception: a Next.js route file (`page`, `layout`, `route` and the like) may export several things, such as its component and `metadata`. It still may not hold a private helper.
 - Types, including inline object types, go in a `<name>.types.ts` file next to the code that owns them. A type that a second package needs moves to `packages/domain/types/`.
 
