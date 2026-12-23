@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { LoginFormProps } from "./login-form.types";
 
 const ERROR_ID = "password-error";
 
-export function LoginForm({ errorMessage }: Readonly<{ errorMessage?: string }>) {
+export function LoginForm({ errorMessage }: LoginFormProps) {
   const hasError = Boolean(errorMessage);
 
   return (

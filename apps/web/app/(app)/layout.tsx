@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import type { AppLayoutProps } from "./layout.types";
 
-export default function AppLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function AppLayout({ children }: AppLayoutProps) {
   return (
     <div className="flex min-h-dvh flex-col">
       <a
