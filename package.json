@@ -10,7 +10,9 @@
     "lint": "oxlint",
     "typecheck": "tsc && pnpm -r typecheck",
     "test": "vitest run",
-    "db:migrate": "node packages/database/migrate.ts"
+    "db:migrate": "node packages/database/migrate.ts",
+    "check:rules": "node scripts/rules/check-repo.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "oxfmt": "^0.83.0",

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks the commit if the staged changes hold a secret. Needs: brew install gitleaks
+exec gitleaks git --pre-commit --staged --redact --no-banner
