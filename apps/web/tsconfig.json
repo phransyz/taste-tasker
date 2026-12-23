@@ -4,6 +4,7 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "allowJs": true,
+    "paths": { "@/*": ["./*"] },
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "incremental": true,

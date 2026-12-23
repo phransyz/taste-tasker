@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import type { RootLayoutProps } from "./layout.types";
 
+import "./globals.css";
+
 export const metadata: Metadata = {
-  title: "Feast Planner",
+  title: { default: "Feast Planner", template: "%s · Feast Planner" },
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {
