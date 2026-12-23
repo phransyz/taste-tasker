@@ -4,7 +4,9 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { loadEnvFile } from "node:process";
 import { fileURLToPath } from "node:url";
-import { createDatabase, failureReason, resolveTarget } from "./client.ts";
+import { createDatabase } from "./create-database.ts";
+import { failureReason } from "./failure-reason.ts";
+import { resolveTarget } from "./resolve-target.ts";
 
 const envFile = join(dirname(fileURLToPath(import.meta.url)), "../../apps/web/.env.local");
 
