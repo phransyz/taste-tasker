@@ -1,4 +1,4 @@
-import type { LoginRateLimit } from "./login-rate-limit.types";
+import type { LoginRateLimit } from "./login-rate-limit.types.ts";
 
 const MAX_LOGIN_FAILURES = 5;
 const LOGIN_FAILURE_WINDOW_MS = 15 * 60 * 1000;

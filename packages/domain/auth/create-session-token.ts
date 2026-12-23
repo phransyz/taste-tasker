@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { hashSessionToken } from "./hash-session-token";
-import type { SessionToken } from "./session.types";
+import { hashSessionToken } from "./hash-session-token.ts";
+import type { SessionToken } from "./session.types.ts";
 
 const SESSION_TOKEN_BYTES = 32;
 

@@ -8,7 +8,7 @@ import {
   isSessionActive,
   sessionExpiresAt,
   verifyPassword,
-} from "./index";
+} from "./index.ts";
 
 const now = new Date("2026-01-15T12:00:00.000Z");
 const minutesAgo = (minutes: number) => new Date(now.getTime() - minutes * 60_000);

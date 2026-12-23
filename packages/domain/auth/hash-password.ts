@@ -1,6 +1,6 @@
 import { argon2, randomBytes } from "node:crypto";
 import { promisify } from "node:util";
-import { toPhcBase64 } from "./to-phc-base64";
+import { toPhcBase64 } from "./to-phc-base64.ts";
 
 const deriveArgon2 = promisify(argon2);
 
