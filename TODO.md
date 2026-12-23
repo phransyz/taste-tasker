@@ -30,7 +30,8 @@ Outline and order of work. **Status lives on GitHub**, not here: [issues](https:
 |---|---|---|
 | 1 | #10 Meal and recipe schema | #7 |
 | 1 | #11 Muse export parser and validation | #2 |
-| 2 | #12 Meal create, edit, archive and workspace | #10 |
+| 1 | #34 Design pass: visual direction and tokens | #5 |
+| 2 | #12 Meal create, edit, archive and workspace | #10, #34 |
 | 2 | #13 Recipe library and manual entry | #10 |
 | 2 | #14 Recipe inbox and batch approval | #10, #11 |
 | 3 | #15 Duplicate a meal | #12, #13 |
