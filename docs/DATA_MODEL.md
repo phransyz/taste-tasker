@@ -15,6 +15,8 @@
 
 Single local user account for initial product. `User` includes id, password_hash, created_at, updated_at. `Session` includes id, user_id, token_hash, expires_at, created_at, last_seen_at, revoked_at. Keep architecture compatible with future multi-user extension without implementing roles now.
 
+`LoginAttempt` (`login_attempt`) includes id, ip, attempted_at. It records failed logins only, for per-IP rate limiting.
+
 ### Meal
 
 `Meal`: id, name, occasion, description, target_date, serving_at, timezone, guest_count, status, dessert_preference (`undecided | wanted | not_wanted`), notes, created_at, updated_at, completed_at, version.
