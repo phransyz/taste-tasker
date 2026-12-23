@@ -9,7 +9,9 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "typecheck": "tsc && pnpm -r typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:rules": "node scripts/rules/check-repo.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "oxfmt": "^0.83.0",

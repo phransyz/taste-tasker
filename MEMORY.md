@@ -33,6 +33,7 @@ Add an entry when the chef settles something. To reverse one, replace it and not
 - Vitest and Playwright; GitHub Actions. (TECH_STACK)
 - Dev URLs via portless: `feast-planner.dev`, and `<folder>.feast-planner.dev` for every worktree, enforced by `scripts/dev.mjs`. (AGENTS.md, 2026-12-22)
 - All worktrees live in `.worktree/` at the repo root, untracked. (AGENTS.md, 2026-12-22)
+- One function per file; types in `.types.ts` files beside their owner, shared ones in `packages/domain/types/`. Only Next.js route exports are exempt. (AGENTS.md, 2026-12-22)
 - Modular monolith; fewer packages is fine if the logical boundaries hold. (ARCHITECTURE §1, §3)
 
 ## Process
@@ -40,6 +41,8 @@ Add an entry when the chef settles something. To reverse one, replace it and not
 - Build in phases per IMPLEMENTATION_PLAN, smallest coherent slice first. (README)
 - Manage work with GitHub Issues and a GitHub Project; `TODO.md` holds the outline and order, not status. (2026-12-21)
 - Prefer parallel work wherever dependencies allow. (2026-12-21)
+- When showing issues, give each worktree link and, where possible, start it and give its portless URL. (2026-12-22)
+- Never commit secrets; `gitleaks` scans before every commit and push and in CI. (AGENTS.md, 2026-12-22)
 - Never push to `main`. Work on a feature branch and merge through a pull request. (2026-12-21)
 - Precedence: chef's explicit decisions, PRD, domain docs, architecture/stack, plan. DATA_MODEL rules data structures; Muse docs rule only Muse data. (README)
 - Report doc conflicts; do not silently pick. (README)
